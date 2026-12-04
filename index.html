@@ -90,6 +90,7 @@
   .video-row.tall .clip{flex:0 1 235px; max-width:235px;}
   .video-row.wide .clip{flex:1 1 300px; max-width:340px;}
   .video-row.stills .clip{flex:0 1 165px; max-width:165px;}
+  .video-row.full .clip{flex:1 1 100%; max-width:100%;}
   .clip figcaption{
     font-family:Arial, Helvetica, sans-serif; font-size:12px; color:var(--text-dim);
     margin-top:5px; line-height:1.45;
@@ -227,14 +228,6 @@
         in its path, landing and carrying on, with a person asking for all of it out loud. We call it
         Pupster. Walks, hovers, flies.
       </p>
-      <div class="video-row tall">
-        <figure class="clip">
-          <video autoplay loop muted playsinline>
-            <source src="flying-pupper-walk.mp4" type="video/mp4">
-          </video>
-          <figcaption>Walking with the whole flight kit on its back, props and all.</figcaption>
-        </figure>
-      </div>
       <p>
         I built the drone. I assembled the Mark4 ten-inch frame, soldered the 900 KV motors onto the 55 A
         4-in-1 ESC, and mounted the finished aircraft on Pupper. Every bracket and saddle holding it up
@@ -309,6 +302,14 @@
         progress: same idea, but trained with randomized lift from the props, so the robot can walk while
         the drone carries part of its weight.
       </p>
+      <div class="video-row tall">
+        <figure class="clip">
+          <video autoplay loop muted playsinline>
+            <source src="flying-pupper-walk.mp4" type="video/mp4">
+          </video>
+          <figcaption>The payload policy on the real robot, walking with the whole flight kit on its back.</figcaption>
+        </figure>
+      </div>
       <p>
         The reason to build it this way is battery. Search and rescue is the case we keep coming back to:
         legs get through rubble and doorways, the props carry it over the collapse or the flood line, and
@@ -334,7 +335,34 @@
         USB-Ethernet mmWave link). This is the active continuation of the work behind my earlier paper,
         extended to full multimodal, multi-camera synchronization.
       </p>
-      <div class="entry-links"><a href="#">Repository (private)</a></div>
+      <p>
+        The point of all that synchronization is ground truth. I fit an SMPL body model straight to the
+        raw 2D keypoints from all four camera views at once instead of triangulating them into a single 3D
+        skeleton first, which had been collapsing fast turns into a spin and contortion bug: the optimizer
+        never got to see that the cameras disagreed. VPoser keeps the fit inside a 32-dimensional learned
+        pose space, so it cannot wander into joint angles a body does not have, and the solve runs staged,
+        rigid position and orientation first, then full pose. Checked against an independent
+        shoulder-based heading estimate, agreement went from about zero to +0.78. What comes out is a
+        self-consistent 3D mesh of the person built from nothing but four cameras, no suit and no markers
+        anywhere in the room, and that mesh is the label the radar model learns from.
+      </p>
+      <div class="video-row full">
+        <figure class="clip">
+          <a href="gait-smpl-pipeline.jpg" target="_blank"><img src="gait-smpl-pipeline.jpg" alt="Three stages of the fitting pipeline shown in two camera views: raw frame, 2D keypoint skeleton, fitted mesh"></a>
+          <figcaption>Left to right: the raw frame, per-frame 2D keypoint detection, and the fitted SMPL mesh reprojected back onto the frame. Two of the four synchronized views are shown.</figcaption>
+        </figure>
+      </div>
+      <div class="video-row wide">
+        <figure class="clip">
+          <a href="gait-four-camera-mesh.jpg" target="_blank"><img src="gait-four-camera-mesh.jpg" alt="The same fitted body mesh reprojected into all four camera views"></a>
+          <figcaption>One fit, four views. The same mesh reprojected into every camera, which is what makes it usable as ground truth.</figcaption>
+        </figure>
+        <figure class="clip">
+          <a href="gait-radar-doppler.jpg" target="_blank"><img src="gait-radar-doppler.jpg" alt="mmWave and UWB range-Doppler maps of the same walking pass"></a>
+          <figcaption>The same walking pass as the radars see it: mmWave above, UWB below. Range on the horizontal axis, velocity on the vertical.</figcaption>
+        </figure>
+      </div>
+      <div class="entry-links"><a href="arun-tamura-reu-poster.pdf" target="_blank">Poster (PDF)</a><a href="#">Repository (private)</a></div>
     </div>
 
     <div class="entry">
