@@ -161,9 +161,9 @@
       hand-tuned gait with a walking policy trained by reinforcement learning in simulation and deployed
       onto the same hardware. Most recently I wrote the tool and prompt layer that lets a foundation model
       drive the robot, where the hard part is not the motion but making sure the model can only find out
-      what actually happened through a channel that cannot lie to it. Since that class three of us have
-      been leading a project to make the same Pupper fly. We bolted a ten-inch quadcopter to its back so it
-      can walk up to an obstacle, lift over it and keep walking, all asked for out loud. We call it
+      what actually happened through a channel that cannot lie to it. For the final project we made that
+      same Pupper fly. We bolted a ten-inch quadcopter to its back so it can walk up to an obstacle, lift
+      over it and keep walking, all asked for out loud. We call it
       <a href="https://adoshi25.github.io/Pupster/" target="_blank">Pupster</a>.
     </p>
     <p>
@@ -216,14 +216,16 @@
 
     <div class="entry">
       <h3>Pupster: the Budget Flying Robot Dog</h3>
-      <div class="entry-meta">Stanford CS 123 team project, one of three project leads &middot; ArduPilot/MAVLink, ROS2, Python, MuJoCo/mjlab, Onshape &middot; Oct 2026 &ndash; present &middot; <span class="status">Active</span></div>
+      <div class="entry-meta">Final project for Stanford CS 123, AI-Enabled Robots &middot; ArduPilot/MAVLink, ROS2, Python, MuJoCo/mjlab, Onshape &middot; Oct 2026 &ndash; present &middot; <span class="status">Active</span></div>
       <p>
-        A legged robot can walk all afternoon on one battery, but a fountain or a flight of stairs stops it
-        dead. A drone crosses anything and then empties its pack in five minutes. The question we set
-        ourselves in CS 123 was whether four undergraduates could build the Tesla Roadster of flying robot
-        dogs on a student budget: a Pupper that walks most of the way, lifts over whatever is in the way,
-        lands and keeps walking, with a person asking for all of it out loud. We call it Pupster. Walks,
-        hovers, flies.
+        This is where the CS 123 Pupper below ended up. The class takes you from a single joint to a robot
+        that walks, sees and takes orders from a language model, and then turns you loose on a final
+        project. Ours was to make it fly. A legged robot can walk all afternoon on one battery, but a
+        fountain or a flight of stairs stops it dead, and a drone crosses anything and then empties its
+        pack in five minutes. So we asked whether undergraduates could build the Tesla Roadster of flying
+        robot dogs on a student budget: the same Pupper, walking most of the way, lifting over whatever is
+        in its path, landing and carrying on, with a person asking for all of it out loud. We call it
+        Pupster. Walks, hovers, flies.
       </p>
       <p>
         I built the drone. I assembled the Mark4 ten-inch frame, soldered the 900 KV motors onto the 55 A
@@ -330,7 +332,7 @@
     </div>
 
     <div class="entry">
-      <h3>Pupper: Quadruped Control Stack, Learned Gaits, and a Voice-Driven Agent</h3>
+      <h3>Pupper: the Class Robot Behind Pupster, from Joint Torques to a Voice-Driven Agent</h3>
       <div class="entry-meta">Stanford CS 123, AI-Enabled Robots &middot; Python, ROS2, MuJoCo/mjlab, Raspberry Pi 5, Hailo accelerator &middot; Fall 2026 &middot; <span class="status">Active</span></div>
       <p>
         Built the control stack for a Pupper quadruped from the joints up. It starts with PD torque control
