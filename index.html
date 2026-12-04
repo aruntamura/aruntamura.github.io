@@ -83,9 +83,13 @@
     display:block; width:100%; max-width:100%; height:auto;
     border:1px solid var(--line); margin-bottom:8px;
   }
-  .video-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px;}
+  .video-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; align-items:flex-start;}
   .clip{margin:0; flex:1 1 230px; max-width:300px;}
   .clip video{display:block; width:100%; height:auto; border:1px solid var(--line); background:#000;}
+  .clip img{display:block; width:100%; height:auto; border:1px solid var(--line);}
+  .video-row.tall .clip{flex:0 1 215px; max-width:215px;}
+  .video-row.wide .clip{flex:1 1 300px; max-width:340px;}
+  .video-row.stills .clip{flex:0 1 165px; max-width:165px;}
   .clip figcaption{
     font-family:Arial, Helvetica, sans-serif; font-size:12px; color:var(--text-dim);
     margin-top:5px; line-height:1.45;
@@ -157,7 +161,10 @@
       hand-tuned gait with a walking policy trained by reinforcement learning in simulation and deployed
       onto the same hardware. Most recently I wrote the tool and prompt layer that lets a foundation model
       drive the robot, where the hard part is not the motion but making sure the model can only find out
-      what actually happened through a channel that cannot lie to it.
+      what actually happened through a channel that cannot lie to it. Since that class three of us have
+      been leading a project to make the same Pupper fly. We bolted a ten-inch quadcopter to its back so it
+      can walk up to an obstacle, lift over it and keep walking, all asked for out loud. We call it
+      <a href="https://adoshi25.github.io/Pupster/" target="_blank">Pupster</a>.
     </p>
     <p>
       Sensing and robotics are the same question for me: how do you get a system's picture of the world to
@@ -206,6 +213,107 @@
   <!-- ============ PROJECTS ============ -->
   <section class="panel" id="panel-projects">
     <h2>Projects</h2>
+
+    <div class="entry">
+      <h3>Pupster: the Budget Flying Robot Dog</h3>
+      <div class="entry-meta">Stanford CS 123 team project, one of three project leads &middot; ArduPilot/MAVLink, ROS2, Python, MuJoCo/mjlab, Onshape &middot; Oct 2026 &ndash; present &middot; <span class="status">Active</span></div>
+      <p>
+        A legged robot can walk all afternoon on one battery, but a fountain or a flight of stairs stops it
+        dead. A drone crosses anything and then empties its pack in five minutes. The question we set
+        ourselves in CS 123 was whether four undergraduates could build the Tesla Roadster of flying robot
+        dogs on a student budget: a Pupper that walks most of the way, lifts over whatever is in the way,
+        lands and keeps walking, with a person asking for all of it out loud. We call it Pupster. Walks,
+        hovers, flies.
+      </p>
+      <p>
+        I built the drone. I assembled the Mark4 ten-inch frame, soldered the 900 KV motors onto the 55 A
+        4-in-1 ESC, and mounted the finished aircraft on Pupper. Every bracket and saddle holding it up
+        there I printed, and it took several rounds of prints before the fit was right. Our GPS unit had no
+        matching connector on the Radiolink F405 flight controller, so I re-pinned the cable by hand. That
+        one is worth spelling out: GPS is what lets the aircraft hold a position in Loiter instead of
+        wandering off, and without it there is no hands-off hover to hand a language model. The whole robot
+        flies at roughly 5 kg on a 6S 5200 mAh pack, about five minutes to a charge. The first stable
+        flight with Pupper underneath was on November 30.
+      </p>
+      <p>
+        I also wrote the software that lets Gemini Live fly it. Saying "Pupper, hover" calls a hop tool on
+        the robot's Raspberry Pi, which hands a short, bounded request to our flight service: climb to half
+        a metre or a metre, hold for up to five seconds, land. "Pupper, fly over the fountain" calls cross
+        instead and flies a set distance straight ahead. The service checks the battery, the GPS and the
+        flight controller's own parameters, then waits for the human safety pilot to flip authority on with
+        a knob on the transmitter before anything arms. While the drone is armed a ros2_control plugin
+        locks all twelve leg joints in a flight pose and the robot server refuses any request to walk. None
+        of that is clever. It is the part that keeps a language model from being the last thing standing
+        between a person and four spinning props.
+      </p>
+      <p>
+        Pupper also had to relearn to walk under all that weight. I trained several walking policies with
+        reinforcement learning in MuJoCo, modeling the drone and its battery and randomizing their mass and
+        balance point so the policy would not depend on getting either exactly right. The first one walked
+        but rocked badly on the real robot. From the test video I widened its stance and retuned the
+        rewards for a steadier gait, and that version is what runs on Pupper now. A moonwalk policy is in
+        progress: same idea, but trained with randomized lift from the props, so the robot can walk while
+        the drone carries part of its weight.
+      </p>
+      <p>
+        The reason to build it this way is battery. Search and rescue is the case we keep coming back to:
+        legs get through rubble and doorways, the props carry it over the collapse or the flood line, and
+        it lands on the far side with most of its charge intact while someone directs it by voice.
+        Inspection work has the same shape. Walk the roof or the plant floor, hop up to the pipe rack legs
+        cannot reach, land, carry on. Flying the whole route would be over in minutes.
+      </p>
+      <div class="video-row tall">
+        <figure class="clip">
+          <video autoplay loop muted playsinline>
+            <source src="flying-pupper-hero.mp4" type="video/mp4">
+          </video>
+          <figcaption>Walking across campus with the flight kit mounted and the props on.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls preload="metadata" poster="flying-pupper-flight-poster.jpg" playsinline>
+            <source src="flying-pupper-flight.mp4" type="video/mp4">
+          </video>
+          <figcaption>Off the ground on the lawn, legs held in their flight pose, then back down.</figcaption>
+        </figure>
+      </div>
+      <div class="video-row wide">
+        <figure class="clip">
+          <video controls preload="metadata" poster="flying-pupper-sim-poster.jpg" playsinline>
+            <source src="flying-pupper-sim.mp4" type="video/mp4">
+          </video>
+          <figcaption>MuJoCo simulation: hovering in gusts, landings, and the full mission, run before anything flew for real.</figcaption>
+        </figure>
+        <figure class="clip">
+          <video controls preload="metadata" poster="flying-pupper-cad-poster.jpg" playsinline>
+            <source src="flying-pupper-cad.mp4" type="video/mp4">
+          </video>
+          <figcaption>Our Onshape assembly: the stock CS 123 Pupper, then the flight kit snapping on. Sound on.</figcaption>
+        </figure>
+      </div>
+      <div class="video-row stills">
+        <figure class="clip">
+          <img src="flying-pupper-props.jpg" alt="The assembled quadcopter with ten-inch propellers on a table">
+          <figcaption>The quadcopter assembled, props on. Ten inches, 425 mm motor to motor.</figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="flying-pupper-underside.jpg" alt="Motor wires soldered to the 4-in-1 ESC under the frame plate">
+          <figcaption>Motor wires soldered onto the 4-in-1 ESC, under the top plate.</figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="flying-pupper-mounting.jpg" alt="Close-up of the flight controller wired in on its printed mount">
+          <figcaption>The flight controller wired in, sitting on printed standoffs.</figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="flying-pupper-build.jpg" alt="The drone mounted over the Pupper quadruped on a lab bench">
+          <figcaption>Mounted. The frame sits about 145 mm above Pupper's hip axis.</figcaption>
+        </figure>
+      </div>
+      <div class="entry-links">
+        <a href="https://adoshi25.github.io/Pupster/" target="_blank">Project site</a>
+        <a href="https://www.youtube.com/watch?v=JLUI21RAcbc" target="_blank">Demo video</a>
+        <a href="https://github.com/adoshi25/Pupster/tree/flying-pupper-final" target="_blank">Code</a>
+      </div>
+    </div>
 
     <div class="entry">
       <h3>Multimodal RF + RGB-D Gait Capture Platform</h3>
@@ -310,7 +418,7 @@
 </main>
 
 <footer>
-  Last updated November 23, 2026.
+  Last updated December 4, 2026.
 </footer>
 
 <script>
