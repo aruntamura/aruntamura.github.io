@@ -83,11 +83,11 @@
     display:block; width:100%; max-width:100%; height:auto;
     border:1px solid var(--line); margin-bottom:8px;
   }
-  .video-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:12px; align-items:flex-start;}
+  .video-row{display:flex; gap:14px; flex-wrap:wrap; margin:12px 0 18px; align-items:flex-start;}
   .clip{margin:0; flex:1 1 230px; max-width:300px;}
   .clip video{display:block; width:100%; height:auto; border:1px solid var(--line); background:#000;}
   .clip img{display:block; width:100%; height:auto; border:1px solid var(--line);}
-  .video-row.tall .clip{flex:0 1 215px; max-width:215px;}
+  .video-row.tall .clip{flex:0 1 235px; max-width:235px;}
   .video-row.wide .clip{flex:1 1 300px; max-width:340px;}
   .video-row.stills .clip{flex:0 1 165px; max-width:165px;}
   .clip figcaption{
@@ -227,16 +227,60 @@
         in its path, landing and carrying on, with a person asking for all of it out loud. We call it
         Pupster. Walks, hovers, flies.
       </p>
+      <div class="video-row tall">
+        <figure class="clip">
+          <video autoplay loop muted playsinline>
+            <source src="flying-pupper-walk.mp4" type="video/mp4">
+          </video>
+          <figcaption>Walking with the whole flight kit on its back, props and all.</figcaption>
+        </figure>
+      </div>
       <p>
         I built the drone. I assembled the Mark4 ten-inch frame, soldered the 900 KV motors onto the 55 A
         4-in-1 ESC, and mounted the finished aircraft on Pupper. Every bracket and saddle holding it up
-        there I printed, and it took several rounds of prints before the fit was right. Our GPS unit had no
-        matching connector on the Radiolink F405 flight controller, so I re-pinned the cable by hand. That
-        one is worth spelling out: GPS is what lets the aircraft hold a position in Loiter instead of
-        wandering off, and without it there is no hands-off hover to hand a language model. The whole robot
-        flies at roughly 5 kg on a 6S 5200 mAh pack, about five minutes to a charge. The first stable
-        flight with Pupper underneath was on November 30.
+        there I printed, and it took several rounds of prints before the fit was right. The whole robot
+        flies at roughly 5 kg on a 6S 5200 mAh pack, about five minutes to a charge.
       </p>
+      <div class="video-row stills">
+        <figure class="clip">
+          <img src="flying-pupper-props.jpg" alt="The assembled quadcopter with ten-inch propellers on a table">
+          <figcaption>The quadcopter assembled, props on. Ten inches, 425 mm motor to motor.</figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="flying-pupper-underside.jpg" alt="Motor wires soldered to the 4-in-1 ESC under the frame plate">
+          <figcaption>Motor wires soldered onto the 4-in-1 ESC, under the top plate.</figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="flying-pupper-electronics.jpg" alt="The electronics stack lit up between the carbon arms, mounted over Pupper">
+          <figcaption>Everything live: flight controller stack lit blue, motor leads out to the corners, Pupper underneath.</figcaption>
+        </figure>
+        <figure class="clip">
+          <img src="flying-pupper-build.jpg" alt="The drone mounted over the Pupper quadruped on a lab bench">
+          <figcaption>Mounted. The frame sits about 145 mm above Pupper's hip axis.</figcaption>
+        </figure>
+      </div>
+      <div class="video-row wide">
+        <figure class="clip">
+          <video controls preload="metadata" poster="flying-pupper-cad-poster.jpg" playsinline>
+            <source src="flying-pupper-cad.mp4" type="video/mp4">
+          </video>
+          <figcaption>The team's Onshape assembly, where the printed parts came from. Sound on.</figcaption>
+        </figure>
+      </div>
+      <p>
+        One part of the build is worth spelling out. Our GPS unit had no matching connector on the
+        Radiolink F405 flight controller, so I re-pinned the cable by hand. GPS is what lets the aircraft
+        hold a position in Loiter instead of wandering off, and without a hands-off hover there is nothing
+        safe to hand a language model. The first stable flight with Pupper underneath was on November 30.
+      </p>
+      <div class="video-row tall">
+        <figure class="clip">
+          <video controls preload="metadata" poster="flying-pupper-flight-poster.jpg" playsinline>
+            <source src="flying-pupper-flight.mp4" type="video/mp4">
+          </video>
+          <figcaption>Off the ground on the lawn, holding position with the legs locked in their flight pose, then back down.</figcaption>
+        </figure>
+      </div>
       <p>
         I also wrote the software that lets Gemini Live fly it. Saying "Pupper, hover" calls a hop tool on
         the robot's Raspberry Pi, which hands a short, bounded request to our flight service: climb to half
@@ -248,6 +292,14 @@
         of that is clever. It is the part that keeps a language model from being the last thing standing
         between a person and four spinning props.
       </p>
+      <div class="video-row wide">
+        <figure class="clip">
+          <video controls preload="metadata" poster="flying-pupper-sim-poster.jpg" playsinline>
+            <source src="flying-pupper-sim.mp4" type="video/mp4">
+          </video>
+          <figcaption>None of it flew untested. My teammates put the whole profile through MuJoCo and ArduPilot SITL first: hovers in gusts, landings, the full mission.</figcaption>
+        </figure>
+      </div>
       <p>
         Pupper also had to relearn to walk under all that weight. I trained several walking policies with
         reinforcement learning in MuJoCo, modeling the drone and its battery and randomizing their mass and
@@ -264,52 +316,6 @@
         Inspection work has the same shape. Walk the roof or the plant floor, hop up to the pipe rack legs
         cannot reach, land, carry on. Flying the whole route would be over in minutes.
       </p>
-      <div class="video-row tall">
-        <figure class="clip">
-          <video autoplay loop muted playsinline>
-            <source src="flying-pupper-hero.mp4" type="video/mp4">
-          </video>
-          <figcaption>Walking across campus with the flight kit mounted and the props on.</figcaption>
-        </figure>
-        <figure class="clip">
-          <video controls preload="metadata" poster="flying-pupper-flight-poster.jpg" playsinline>
-            <source src="flying-pupper-flight.mp4" type="video/mp4">
-          </video>
-          <figcaption>Off the ground on the lawn, legs held in their flight pose, then back down.</figcaption>
-        </figure>
-      </div>
-      <div class="video-row wide">
-        <figure class="clip">
-          <video controls preload="metadata" poster="flying-pupper-sim-poster.jpg" playsinline>
-            <source src="flying-pupper-sim.mp4" type="video/mp4">
-          </video>
-          <figcaption>MuJoCo simulation: hovering in gusts, landings, and the full mission, run before anything flew for real.</figcaption>
-        </figure>
-        <figure class="clip">
-          <video controls preload="metadata" poster="flying-pupper-cad-poster.jpg" playsinline>
-            <source src="flying-pupper-cad.mp4" type="video/mp4">
-          </video>
-          <figcaption>Our Onshape assembly: the stock CS 123 Pupper, then the flight kit snapping on. Sound on.</figcaption>
-        </figure>
-      </div>
-      <div class="video-row stills">
-        <figure class="clip">
-          <img src="flying-pupper-props.jpg" alt="The assembled quadcopter with ten-inch propellers on a table">
-          <figcaption>The quadcopter assembled, props on. Ten inches, 425 mm motor to motor.</figcaption>
-        </figure>
-        <figure class="clip">
-          <img src="flying-pupper-underside.jpg" alt="Motor wires soldered to the 4-in-1 ESC under the frame plate">
-          <figcaption>Motor wires soldered onto the 4-in-1 ESC, under the top plate.</figcaption>
-        </figure>
-        <figure class="clip">
-          <img src="flying-pupper-mounting.jpg" alt="Close-up of the flight controller wired in on its printed mount">
-          <figcaption>The flight controller wired in, sitting on printed standoffs.</figcaption>
-        </figure>
-        <figure class="clip">
-          <img src="flying-pupper-build.jpg" alt="The drone mounted over the Pupper quadruped on a lab bench">
-          <figcaption>Mounted. The frame sits about 145 mm above Pupper's hip axis.</figcaption>
-        </figure>
-      </div>
       <div class="entry-links">
         <a href="https://adoshi25.github.io/Pupster/" target="_blank">Project site</a>
         <a href="https://www.youtube.com/watch?v=JLUI21RAcbc" target="_blank">Demo video</a>
