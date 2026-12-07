@@ -27,6 +27,16 @@
   a:hover{color:#5c0d0d;}
 
   header{padding:40px 0 20px; border-bottom:1px solid var(--line);}
+  .header-top{display:flex; gap:24px; align-items:flex-start;}
+  .header-text{flex:1 1 auto; min-width:0;}
+  .headshot{
+    flex:0 0 auto; width:122px; height:122px; object-fit:cover;
+    border:1px solid var(--line); border-radius:3px;
+  }
+  @media (max-width:520px){
+    .header-top{gap:16px;}
+    .headshot{width:86px; height:86px;}
+  }
   h1{font-size:26px; font-weight:normal; letter-spacing:0.01em;}
   .title{color:var(--text-dim); font-size:15px; margin-top:4px; font-family:Arial, Helvetica, sans-serif;}
 
@@ -127,12 +137,18 @@
 <body>
 
 <header>
-  <h1>Arun Tamura</h1>
-  <div class="title">Electrical Engineering, Stanford University</div>
-  <div class="contact-line">
-    <a href="mailto:atamura@stanford.edu">Email</a>
-    <a href="https://www.linkedin.com/in/arun-tamura-1061b5303/" target="_blank">LinkedIn</a>
-    <a href="https://arbabianlab.stanford.edu/" target="_blank">Arbabian Lab</a>
+  <div class="header-top">
+    <div class="header-text">
+      <h1>Arun Tamura</h1>
+      <div class="title">Electrical Engineering, Stanford University</div>
+      <div class="contact-line">
+        <a href="mailto:atamura@stanford.edu">Email</a>
+        <a href="https://www.linkedin.com/in/arun-tamura-1061b5303/" target="_blank">LinkedIn</a>
+        <a href="arun-tamura-resume.pdf" target="_blank">Resume (PDF)</a>
+        <a href="https://arbabianlab.stanford.edu/" target="_blank">Arbabian Lab</a>
+      </div>
+    </div>
+    <img class="headshot" src="arun-tamura.jpg" alt="Arun Tamura">
   </div>
   <nav id="nav">
     <button class="tab-btn active" data-tab="home">Home</button>
@@ -172,7 +188,7 @@
       match the world, and how do you know when it does not. I'm broadly interested in RF sensing,
       multimodal perception, robot control, and the systems-level work that makes any of it reliable
       outside a demo. I'm currently looking for Bay Area internships for Summer 2027, in EE hardware or
-      robotics.
+      robotics. My <a href="arun-tamura-resume.pdf" target="_blank">resume is here</a>.
     </p>
 
     <h2 style="margin-top:26px;">Research Interests</h2>
@@ -369,35 +385,24 @@
       <h3>Pupper: the Class Robot Behind Pupster, from Joint Torques to a Voice-Driven Agent</h3>
       <div class="entry-meta">Stanford CS 123, AI-Enabled Robots &middot; Python, ROS2, MuJoCo/mjlab, Raspberry Pi 5, Hailo accelerator &middot; Fall 2026 &middot; <span class="status">Active</span></div>
       <p>
-        Built the control stack for a Pupper quadruped from the joints up. It starts with PD torque control
-        on a single leg joint over ROS2. Above that sits forward kinematics, written as per-leg transformation
-        matrices, and an inverse kinematics solver that runs gradient descent on that forward model to turn a
-        desired foot position into joint angles. Then swing trajectory generation and a trotting gait, tuned
-        by hand through timer frequency, stride length and stance position until the robot could cover a
-        ten-foot course instead of falling over halfway down it.
+        Built the Pupper control stack from the joints up: PD torque control on a single joint over ROS2,
+        forward kinematics written as per-leg transformation matrices, an inverse kinematics solver that
+        runs gradient descent on that forward model, then swing trajectories and a trotting gait tuned by
+        hand until the robot could cover a ten-foot course instead of falling over halfway down it. Later I
+        replaced that hand-tuned gait with a velocity-tracking policy trained by reinforcement learning in
+        mjlab, with domain randomization so it would survive the move onto real hardware. Building both
+        controllers for the same chassis is the useful part. The comparison shows where a model of a robot
+        stops predicting the robot.
       </p>
       <p>
-        The next stage replaced the hand-tuned gait with a learned one. I trained a velocity-tracking
-        walking policy with reinforcement learning in mjlab, a MuJoCo-based environment, using domain
-        randomization so the policy would survive the move onto real hardware, then pulled the trained
-        checkpoint from Weights and Biases down onto the robot. Building both controllers for the same
-        chassis is the useful part. The comparison shows where a model of a robot stops predicting the robot.
-        Perception runs on-device in the same loop: a YOLOv8n-seg segmentation model on a Hailo accelerator
-        drives a proportional person-following controller at 10 Hz, with range estimated from the bottom
-        edge of the bounding box since the camera carries no depth sensor.
-      </p>
-      <p>
-        The current lab puts a foundation model in charge. Gemini Live hears the person, sees through the
-        camera and decides what to do, while the gait controllers and trained policies remain the only
-        things that actually move. I wrote the layer between them: the motion tools the model can call
-        (straight moves, turns in place, arcs), the validation that rejects a command before it reaches the
-        motors if it breaks a speed, duration or distance limit, the follow-mode rule, and trick playback.
-        I also wrote the system prompt that governs how the model is allowed to report what happened. That
-        part mattered more than I expected. A language model will happily announce that it is walking when
-        the queue actually refused the command, so the rules have to be explicit: call the tool before
-        talking, treat a queued reply as waiting rather than finished, never claim a motion the robot did
-        not accept, and read the robot's real status instead of guessing. Giving a model a body turns out to
-        be mostly an exercise in making sure the only channel it learns through cannot lie to it.
+        Perception runs on-device in the same loop: a YOLOv8n-seg model on a Hailo accelerator drives
+        person following at 10 Hz, with range estimated from the bottom edge of the bounding box. Above all
+        of it, Gemini Live hears the person and decides what to do, while the gait controllers and trained
+        policies stay the only things that actually move. I wrote the layer between them, the motion tools
+        the model can call, the validation that rejects a command before it reaches the motors if it breaks
+        a speed, duration or distance limit, and the system prompt governing how the model reports what
+        happened. That last part mattered more than I expected, since a language model will happily
+        announce that it is walking when the queue actually refused the command.
       </p>
       <div class="video-row">
         <figure class="clip">
@@ -454,7 +459,7 @@
 </main>
 
 <footer>
-  Last updated December 4, 2026.
+  Last updated December 6, 2026.
 </footer>
 
 <script>
